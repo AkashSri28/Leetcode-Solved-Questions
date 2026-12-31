@@ -16,6 +16,8 @@ class Solution:
             else:
                 return node
 
-
+# TC: O(h)
+# SC: O(1)
+# Approach: for each node we can see that BST has property on values, we can skip nodes where both nodes cant be present. At any point if both nodes are on different sides, will be lowest anscestor.
         
         
