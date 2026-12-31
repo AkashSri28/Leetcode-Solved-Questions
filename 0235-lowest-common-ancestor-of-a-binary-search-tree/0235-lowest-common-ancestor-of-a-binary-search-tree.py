@@ -7,11 +7,23 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
+        # node = root
+        # while node:
+        #     if node.val > p.val and node.val > q.val:
+        #         node = node.left
+        #     elif node.val < p.val and node.val < q.val:
+        #         node = node.right
+        #     else:
+        #         return node
+        # Slightly fewer attribute lookups, same big-O:
+        pv, qv = p.val, q.val
+        if pv > qv:
+            pv, qv = qv, pv          # now pv <= qv
         node = root
         while node:
-            if node.val > p.val and node.val > q.val:
+            if qv < node.val:
                 node = node.left
-            elif node.val < p.val and node.val < q.val:
+            elif pv > node.val:
                 node = node.right
             else:
                 return node
