@@ -6,23 +6,16 @@
 #         self.right = None
 
 class Solution:
-    def dfs(self, node: 'TreeNode', p: 'TreeNode', q: 'TreeNode'):
-        if node:
-            if node == p or node == q:
-                return node
-            else:
-                left = self.dfs(node.left, p, q)
-                right = self.dfs(node.right, p, q)
-                if left and right:
-                    return node
-                elif left or right:
-                    return left or right
-                else:
-                    return None
-        return None
-
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
-        return self.dfs(root, p, q)
+        node = root
+        while node:
+            if node.val > p.val and node.val > q.val:
+                node = node.left
+            elif node.val < p.val and node.val < q.val:
+                node = node.right
+            else:
+                return node
+
 
         
         
