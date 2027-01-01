@@ -6,9 +6,9 @@
 #         self.right = right
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
-        q = deque()
-        if root:
-            q.append(root)
+        if not root:
+            return []
+        q = deque([root])
         ans = []
         
         while q:
@@ -25,7 +25,9 @@ class Solution:
 
         return ans
 
-
+# TC: O(n)
+# SC: O(w)
+# Approach: level wise BFS with size calculated at each level
                 
 
         
